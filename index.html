@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Звіт ЛР №3 — Верстка HTML-документу</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #222; }
+    pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; border-radius: 6px; font-size: 0.9rem; }
+    img { max-width: 100%; height: auto; border: 1px solid #ddd; }
+    .shot { margin: 1rem 0; }
+  </style>
+</head>
+<body>
+  <h1>Звіт з лабораторної роботи №3</h1>
+  <p><strong>Тема:</strong> Верстка HTML-документу. Блокова верстка. Верстка засобами CSS та Flexbox. Адаптивна верстка. Медіа-запити. Метатег viewport.</p>
+  <p><strong>Студент:</strong> Волошин Роман Ігорович, ІО-44, ФІОТ, 2026.</p>
+
+  <h2>1. Тема, мета, посилання</h2>
+  <p><strong>Мета:</strong> набути навичок верстки сторінок засобами CSS, верстки на основі плаваючих елементів і Flexbox; з’ясувати переваги та недоліки типів макетів.</p>
+  <ul>
+    <li>Репозиторій власного сайту: <a href="https://github.com/romavolosh/web-fe">github.com/romavolosh/web-fe</a>; жива сторінка: <a href="https://romavolosh.github.io/web-fe/">romavolosh.github.io/web-fe</a></li>
+    <li>Репозиторій звітного документа: <a href="https://github.com/romavolosh/IO-44_appRECORD-LR3-VoloshynRoman-FIOT-2026">IO-44_appRECORD-LR3-VoloshynRoman-FIOT-2026</a>; жива сторінка: <a href="https://romavolosh.github.io/IO-44_appRECORD-LR3-VoloshynRoman-FIOT-2026/">romavolosh.github.io/IO-44_appRECORD-LR3-VoloshynRoman-FIOT-2026</a></li>
+    <li>Самостійні роботи: <a href="https://github.com/romavolosh/web-fe/tree/main/independent">independent/</a>; жива сторінка: <a href="https://romavolosh.github.io/web-fe/independent/">romavolosh.github.io/web-fe/independent</a></li>
+  </ul>
+
+  <h2>2. Завдання 1. Макет власного сайту</h2>
+  <p>Тип макету: <strong>блоковий (адаптивний, flex)</strong>. Шапка, основний блок і підвал побудовані на Flexbox; на малих екранах навігація згортається в меню «бургер».</p>
+  <div class="shot"><p><strong>Скріншот головної сторінки сайту:</strong></p><img src="img/site-home.png" alt="Головна сторінка сайту"></div>
+
+  <h2>3. HTML та CSS головної сторінки</h2>
+  <p>Код: файли <code>index.html</code> і <code>css/style.css</code> у репозиторії. Структура сторінки:</p>
+<pre>&lt;header class="site-header"&gt;...&lt;/header&gt;
+&lt;main&gt;
+  &lt;section class="hero wrap"&gt;...&lt;/section&gt;
+  &lt;section class="section wrap"&gt;...&lt;/section&gt;
+&lt;/main&gt;
+&lt;footer class="site-footer"&gt;...&lt;/footer&gt;</pre>
+  <p><strong>Пояснення:</strong> контейнер <code>.wrap</code> має ширину <code>min(1080px, calc(100% - 32px))</code>, тому вміст не виходить за межі екрана.</p>
+
+  <h2>4. Завдання 2. Табличні та блокові макети</h2>
+  <p>Варіант за останньою цифрою номера в списку групи. Кожен макет — окрема сторінка:</p>
+  <ul>
+    <li>Фіксована табличка: <a href="https://romavolosh.github.io/web-fe/layouts/table-fixed.html">table-fixed.html</a></li>
+    <li>Гумова табличка: <a href="https://romavolosh.github.io/web-fe/layouts/table-fluid.html">table-fluid.html</a></li>
+    <li>Фіксована блокова верстка: <a href="https://romavolosh.github.io/web-fe/layouts/float-fixed.html">float-fixed.html</a></li>
+    <li>Гумова блокова верстка: <a href="https://romavolosh.github.io/web-fe/layouts/float-fluid.html">float-fluid.html</a></li>
+  </ul>
+  <div class="shot"><p><strong>Скріншот табличної верстки:</strong></p><img src="img/layout-table.png" alt="Табличная верстка"></div>
+  <div class="shot"><p><strong>Скріншот блокової верстки:</strong></p><img src="img/layout-float.png" alt="Блокова верстка"></div>
+  <p><strong>HTML та CSS коди</strong> кожного макета дивіться у відповідних файлах <code>layouts/</code>.</p>
+
+  <h2>5. Завдання 3. Верстка на Flexbox</h2>
+  <p>Сторінка, виконана технологією Flexbox: <a href="https://romavolosh.github.io/web-fe/layouts/flex.html">layouts/flex.html</a></p>
+  <div class="shot"><p><strong>Скріншот сторінки Flexbox:</strong></p><img src="img/layout-flex.png" alt="Верстка Flexbox"></div>
+  <p><strong>Пояснення макета:</strong> <code>display: flex</code> на контейнері, <code>justify-content</code> і <code>align-items</code> розподіляють елементи, <code>flex-wrap</code> переносить картки на новий рядок.</p>
+
+  <h2>6. Адаптивна верстка</h2>
+  <p>Брейкпоїнти сайту: 800 px (планшет) і 520 px (смартфон). Медіа-запити з <code>css/style.css</code>:</p>
+<pre>@media (max-width: 800px) {
+  /* планшетна версія */
+}
+
+@media (max-width: 520px) {
+  /* мобільна версія */
+}</pre>
+  <p><strong>Логічні оператори:</strong> у медіа-запитах використано логічне <code>and</code> для поєднання умов (наприклад, <code>(min-width: 521px) and (max-width: 800px)</code>). Відносні одиниці: <code>%</code>, <code>em</code>, <code>rem</code>, <code>vw</code>, <code>vh</code>.</p>
+  <div class="shot"><p><strong>Скріншоти: десктоп / планшет / мобільний:</strong></p><img src="img/responsive.png" alt="Адаптивні версії"></div>
+
+  <h2>7. Висновки</h2>
+  <p>Виконано блокову та табличну верстку (фіксовану і гумову), верстку на Flexbox і адаптивний сайт із медіа-запитами. Блокові макети гнучкі, табличні простіші для таблиць, Flexbox зручний для вирівнювання елементів.</p>
+
+  <h2>8. Контрольні питання</h2>
+  <ol>
+    <li>На яких трьох базових концепціях засновані методики верстки сторінок засобами CSS?</li>
+    <li>Фіксований тип макета: визначення, переваги та недоліки.</li>
+    <li>Гумовий тип макета: визначення, переваги та недоліки.</li>
+    <li>Еластичний тип макета: визначення, переваги та недоліки.</li>
+    <li>Адаптивний тип макета: визначення, переваги та недоліки.</li>
+    <li>Комбінований тип макета: визначення, переваги та недоліки.</li>
+    <li>Як створити сторінку з розміткою таблицею?</li>
+    <li>Як створити сторінку з розміткою плаваючими блоками?</li>
+  </ol>
+
+  <!-- Скріншоти: покласти у папку img/ з вказаними іменами файлів -->
+</body>
+</html>
